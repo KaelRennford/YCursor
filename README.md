@@ -75,3 +75,19 @@ Mac打开 Y系列启动器，启动软件选择YCursor，然后输入你本机�
 按照上面的步骤，后续续杯只需要快捷一键里选择 重置机器码 + 自动注册 就好了，或者你可以先开仅注册屯一些号，那么下次只需要切换账号就行了，很简单，续杯流程（重置机器码 + 自动注册）基本上60秒左右就完事，没有其他麻烦多余的步骤。
 
 > 📅 以上续杯步骤更新于2025/08/01，具体和新的续杯流程请看文档 **[续杯一套流程](https://docs.qq.com/aio/DV2VKUnNaeFRyRGRH?electronTabTitle=欢迎使用YCursor&isOfflineNewFileFlag=true&p=XLdQ3OvGxyho4uxjCDiAyI&client_hint=0&client_hint=0)*
+
+
+## Deployment Checklist
+
+Before shipping to production, verify:
+
+- [ ] All CI tests green (unit + integration + contract)
+- [ ] DB migration tested against staging data volume
+- [ ] Feature flag toggled OFF by default
+- [ ] Rollback plan written and reviewed
+- [ ] Metrics dashboard has panels for new endpoints
+- [ ] Alert rules updated for new error types
+- [ ] Release notes drafted in Changelog
+- [ ] Documentation updated (README, API spec)
+
+Runbook: [RUNBOOK.md](RUNBOOK.md)
