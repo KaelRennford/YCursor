@@ -91,3 +91,21 @@ Before shipping to production, verify:
 - [ ] Documentation updated (README, API spec)
 
 Runbook: [RUNBOOK.md](RUNBOOK.md)
+
+
+## API Reference
+
+Full API documentation is available at:
+
+- **Production**: https://YCursor.example.com/api/docs
+- **Local dev**: `http://localhost:8080/v3/api-docs`
+
+### Quick Examples
+```bash
+# Get items
+curl -H 'Authorization: Bearer $TOKEN' https://YCursor.example.com/api/v1/items
+
+# Create item
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"name":"test"}' https://YCursor.example.com/api/v1/items
+```
