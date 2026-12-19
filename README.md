@@ -109,3 +109,37 @@ curl -H 'Authorization: Bearer $TOKEN' https://YCursor.example.com/api/v1/items
 curl -X POST -H 'Content-Type: application/json' \
   -d '{"name":"test"}' https://YCursor.example.com/api/v1/items
 ```
+
+
+## Idempotent Writes
+
+Clients retry on failure — your API must handle duplicates safely.
+
+### How YCursor does it
+```java
+@PostMapping("/api/v1/orders")
+public CreateOrderResponse createOrder(
+        @RequestHeader("Idempotency-Key") String idempotencyKey,
+        @RequestBody CreateOrderRequest request) {
+    return idempotentExecutor.execute(idempotencyKey, () -> {
+        Order order = orderService.create(request);
+        return CreateOrderResponse.ok(order.getId());
+    });
+}
+```
+
+### What happens inside
+1. Check Redis for `idem:{key}` → if exists, return cached response
+2. If not, compute the result
+3. Store result in Redis with 24h TTL
+4. Return result
+
+### Client responsibility
+Generate a unique key per operation (UUID or hash of request body).
+Retry with the **same key** to get the same result.
+
+### Works for
+- POST (create)
+- POST (batch)
+- PATCH (upsert)
+- Webhook retries
